@@ -16,13 +16,6 @@ def create_user(db: Session, user: User):
     db.refresh(db_user)
     return db_user
 
-@router.post("/register", response_model=RegisterResponse)
-def register(user: User, db: Session = Depends(get_db)):
-    if get_user(db, user.email):
-        raise HTTPException(status_code=400, detail="Email already registered")
-    create_user(db, user)
-    return {"message": "User registered successfully", "email": user.email}
-
 @router.post("/login", response_model=LoginResponse)
 def login(user: UserLogin, db: Session = Depends(get_db)):
     stored_user = get_user(db, user.email)
@@ -34,3 +27,11 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         "lastname": stored_user.lastname,
         "email": stored_user.email
     }
+
+@router.post("/register", response_model=RegisterResponse)
+def register(user: User, db: Session = Depends(get_db)):
+    if get_user(db, user.email):
+        raise HTTPException(status_code=400, detail="Email already registered")
+    create_user(db, user)
+    return {"message": "User registered successfully", "email": user.email}
+
