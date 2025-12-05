@@ -44,11 +44,6 @@ def upload_dish(dish: DishCreate, db: Session = Depends(get_db)):
     db.refresh(new_dish)
     return new_dish 
 
-@router.get("/dishmodels")
-def get_dishmodels(db: Session = Depends(get_db)):
-    return db.query(DishmodelModel).all()
-
-
 @router.post("/dishes/average", response_model=DishAverageResponse)
 def get_dish_averages_by_user_id(
     request: UserIDRequest,
@@ -70,3 +65,9 @@ def get_dish_averages_by_user_id(
         "average_carbohidratos": avg.average_carbohidratos or 0,
         "average_proteinas": avg.average_proteinas or 0
     }
+
+@router.get("/dishmodels")
+def get_dishmodels(db: Session = Depends(get_db)):
+    return db.query(DishmodelModel).all()
+
+
